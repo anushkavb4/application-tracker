@@ -66,3 +66,45 @@ class StatsSummaryOut(BaseModel):
     response_count: int
     response_rate: float
     applications_over_time: list[dict[str, Any]]
+
+
+class PatternIn(BaseModel):
+    ats: str = Field(min_length=1, max_length=128)
+    kind: Literal["job_posting", "confirmation", "ats"] = "job_posting"
+    url_regex: str = Field(min_length=1, max_length=4000)
+    title_regex: str | None = Field(default=None, max_length=4000)
+    priority: int = Field(default=100, ge=0, le=10000)
+    enabled: bool = True
+
+
+class PatternOut(PatternIn):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    created_at: datetime
+
+
+class PatternTestIn(BaseModel):
+    url: HttpUrl
+    page_title: str | None = Field(default=None, max_length=2000)
+    pattern: PatternIn
+
+
+class UnmatchedOut(BaseModel):
+    url: str
+    page_title: str
+    hit_count: int
+    latest_captured_at: datetime
+
+
+class ReprocessOut(BaseModel):
+    raw_events_processed: int
+    applications_created: int
+    application_events_created: int
+
+
+class ApplicationPatch(BaseModel):
+    status: str | None = Field(default=None, min_length=1, max_length=32)
+    company_name: str | None = Field(default=None, max_length=255)
+    role: str | None = Field(default=None, max_length=512)
+    notes: str | None = Field(default=None, max_length=10000)

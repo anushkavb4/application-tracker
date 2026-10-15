@@ -7,8 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_db
 from app.deps import require_api_key
-from app.models import Application
-from app.schemas import ApplicationListOut, ApplicationOut
+from app.models import Application, ApplicationEvent, ManualOverride
+from app.schemas import ApplicationListOut, ApplicationOut, ApplicationPatch
 
 router = APIRouter(prefix="/api/applications", tags=["applications"], dependencies=[Depends(require_api_key)])
 
@@ -90,6 +90,51 @@ async def list_applications(
         page=page,
         page_size=page_size,
     )
+
+
+@router.patch("/{application_id}", response_model=ApplicationOut)
+async def update_application(
+    application_id: UUID,
+    patch: ApplicationPatch,
+    session: AsyncSession = Depends(get_db),
+) -> Application:
+    async with session.begin():
+        application = await session.get(Application, application_id)
+        if application is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Application not found")
+
+        changes = patch.model_dump(exclude_unset=True)
+        previous_status = application.status
+        for field, value in changes.items():
+            setattr(application, field, value)
+
+        application.status_source = "manual"
+        override = await session.scalar(
+            select(ManualOverride).where(ManualOverride.dedup_key == application.dedup_key)
+        )
+        if override is None:
+            override = ManualOverride(dedup_key=application.dedup_key)
+            session.add(override)
+
+        for field in ("status", "company_name", "role", "notes"):
+            if field in changes:
+                setattr(override, field, changes[field])
+
+        if "status" in changes and changes["status"] != previous_status:
+            if changes["status"] == "applied" and application.applied_at is None:
+                application.applied_at = application.last_seen_at
+            session.add(
+                ApplicationEvent(
+                    application_id=application.id,
+                    status=application.status,
+                    confidence=application.confidence,
+                    source="manual",
+                    occurred_at=application.last_seen_at,
+                )
+            )
+
+        await session.flush()
+        return application
 
 
 @router.get("/{application_id}", response_model=ApplicationOut)

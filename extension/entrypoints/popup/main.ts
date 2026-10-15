@@ -31,8 +31,21 @@ document.querySelector<HTMLButtonElement>("#save")!.addEventListener("click", as
 });
 
 document.querySelector<HTMLButtonElement>("#test")!.addEventListener("click", async () => {
-  const response = await fetch(`${apiUrl.value.replace(/\/$/, "")}/health`);
-  show(response.ok ? "API is reachable." : `API returned HTTP ${response.status}.`);
+  try {
+    const stored = await chrome.storage.local.get(CONFIG_KEY);
+    const current = (stored[CONFIG_KEY] ?? {}) as Partial<TrackerConfig>;
+    const response = await fetch(
+      `${apiUrl.value.replace(/\/$/, "")}/api/applications?page_size=1`,
+      { headers: { "X-API-Key": current.apiKey ?? "" } },
+    );
+    if (response.status === 401) {
+      show("API is reachable, but the API key is incorrect or missing.");
+      return;
+    }
+    show(response.ok ? "API is reachable and authenticated." : `API returned HTTP ${response.status}.`);
+  } catch {
+    show("API could not be reached.");
+  }
 });
 
 document.querySelector<HTMLButtonElement>("#flush")!.addEventListener("click", async () => {

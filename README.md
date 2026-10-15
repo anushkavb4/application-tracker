@@ -26,7 +26,7 @@ Detailed local implementation notes are kept in `readme-depth.md`, which is inte
 2. **Slice 4:** Event ingestion API with API-key authentication and idempotency. **Implemented.**
 3. **Slice 5:** Application queries, statistics, and exports. **Implemented.**
 4. **Slice 6:** Chrome extension capture and offline queue. **Implemented.**
-5. **Slice 7:** Admin correction loop and reprocessing.
+5. **Slice 7:** Admin correction loop and reprocessing. **Implemented.**
 6. **Phase 2:** Dashboard.
 
 ## Later phases
@@ -41,8 +41,8 @@ Raw events are the source of truth and remain append-only. Derived application r
 
 ## Explicitly out of scope for v1
 
-The browser extension is now implemented locally. Admin corrections, reprocessing, and the dashboard remain deferred to later slices.
+The admin correction loop and authenticated extension connection test are now implemented. The dashboard remains the next major phase.
 
 ## Repository status
 
-Slice 6 is implemented. The repository now includes a WXT-based Manifest V3 extension with Apply-click capture, ATS navigation and submit capture, a storage-backed queue, retry/flush behavior, and a popup for API settings and queue status.
+Slice 7 is implemented. The backend now supports parser-pattern CRUD, dry-run pattern tests, unmatched-event review, manual application corrections, and rebuilding derived applications from raw events while replaying manual overrides.
