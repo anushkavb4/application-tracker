@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.application_filters import unattributed_condition
 from app.db import get_db
 from app.deps import require_api_key
 from app.models import Application
@@ -18,7 +19,7 @@ async def summary(session: AsyncSession = Depends(get_db)) -> StatsSummaryOut:
     total = int(await session.scalar(select(func.count(Application.id))) or 0)
     unattributed_count = int(
         await session.scalar(
-            select(func.count(Application.id)).where(Application.company_name.is_(None))
+            select(func.count(Application.id)).where(unattributed_condition())
         )
         or 0
     )
