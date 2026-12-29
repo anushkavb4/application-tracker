@@ -4,9 +4,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_db
 from app.deps import require_api_key
-from app.models import Application, ApplicationEvent, RawEvent, UrlPattern
+from app.models import Application, ApplicationEvent, RawEvent, RawEventDisposition, UrlPattern
 from app.parsing.engine import parse_captured_job
-from app.parsing.resolver import has_application_identity, is_forward, resolve
+from app.parsing.replay import PARSER_VERSION, classify_raw_event, parse_state_for
+from app.parsing.resolver import is_forward, resolve
 from app.schemas import EventBatchIn, EventBatchOut
 
 router = APIRouter(prefix="/api/events", tags=["events"], dependencies=[Depends(require_api_key)])
@@ -24,6 +25,8 @@ async def ingest_events(
     duplicates = 0
     applications_created = 0
     applications_updated = 0
+    needs_review = 0
+    ignored = 0
 
     async with session.begin():
         existing_rows = await session.scalars(
@@ -58,10 +61,25 @@ async def ingest_events(
             await session.flush()
             accepted += 1
 
-            parsed = parse_captured_job(str(event.url), event.page_title, event.payload, patterns)
-            if not has_application_identity(parsed):
+            classification = classify_raw_event(raw_event, patterns, {}, set())
+            if classification.outcome != "linked":
+                session.add(
+                    RawEventDisposition(
+                        raw_event_id=raw_event.id,
+                        outcome=classification.outcome,
+                        reason=classification.reason,
+                        parser_version=PARSER_VERSION,
+                    )
+                )
+                if classification.outcome == "ignored":
+                    ignored += 1
+                else:
+                    needs_review += 1
                 continue
+
+            parsed = parse_captured_job(str(event.url), event.page_title, event.payload, patterns)
             resolution = resolve(parsed, event.trigger_type)
+            parse_state = parse_state_for(parsed)
             application = await session.scalar(
                 select(Application).where(Application.dedup_key == resolution.dedup_key)
             )
@@ -75,6 +93,7 @@ async def ingest_events(
                     external_id=parsed.external_id,
                     url=str(event.url),
                     status=resolution.status,
+                    parse_state=parse_state,
                     status_source=resolution.status_source,
                     confidence=resolution.confidence,
                     first_seen_at=event.captured_at,
@@ -101,6 +120,9 @@ async def ingest_events(
                     application.ats = parsed.ats
                 if not application.external_id and parsed.external_id:
                     application.external_id = parsed.external_id
+                parse_state_rank = {"needs_review": 0, "partial": 1, "parsed": 2}
+                if parse_state_rank[parse_state] > parse_state_rank[application.parse_state]:
+                    application.parse_state = parse_state
 
             session.add(
                 ApplicationEvent(
@@ -112,10 +134,20 @@ async def ingest_events(
                     occurred_at=event.captured_at,
                 )
             )
+            session.add(
+                RawEventDisposition(
+                    raw_event_id=raw_event.id,
+                    application_id=application.id,
+                    outcome="linked",
+                    parser_version=PARSER_VERSION,
+                )
+            )
 
     return EventBatchOut(
         accepted=accepted,
         duplicates=duplicates,
         applications_created=applications_created,
         applications_updated=applications_updated,
+        needs_review=needs_review,
+        ignored=ignored,
     )

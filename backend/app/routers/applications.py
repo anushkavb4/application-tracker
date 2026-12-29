@@ -8,9 +8,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import get_db
 from app.deps import require_api_key
 from app.models import Application, ApplicationEvent, ManualOverride
-from app.schemas import ApplicationListOut, ApplicationOut, ApplicationPatch
+from app.schemas import ApplicationListOut, ApplicationOut, ApplicationPatch, ParseState
 
-router = APIRouter(prefix="/api/applications", tags=["applications"], dependencies=[Depends(require_api_key)])
+router = APIRouter(
+    prefix="/api/applications", tags=["applications"], dependencies=[Depends(require_api_key)]
+)
 
 _SORT_COLUMNS = {
     "first_seen_at": Application.first_seen_at,
@@ -30,6 +32,7 @@ def _apply_filters(
     query: str | None,
     date_from: date | None,
     date_to: date | None,
+    parse_state: ParseState | None = None,
 ) -> Select:
     if status_filter:
         statement = statement.where(Application.status == status_filter)
@@ -46,6 +49,8 @@ def _apply_filters(
                 Application.url.ilike(search),
             )
         )
+    if parse_state:
+        statement = statement.where(Application.parse_state == parse_state)
     if date_from:
         statement = statement.where(
             Application.first_seen_at >= datetime.combine(date_from, time.min, tzinfo=timezone.utc)
@@ -65,6 +70,7 @@ async def list_applications(
     q: str | None = None,
     date_from: date | None = None,
     date_to: date | None = None,
+    parse_state: ParseState | None = None,
     sort: str = Query(default="last_seen_at"),
     order: str = Query(default="desc", pattern="^(asc|desc)$"),
     page: int = Query(default=1, ge=1),
@@ -72,16 +78,20 @@ async def list_applications(
     session: AsyncSession = Depends(get_db),
 ) -> ApplicationListOut:
     if sort not in _SORT_COLUMNS:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Unsupported sort field")
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Unsupported sort field"
+        )
 
     filtered = _apply_filters(
-        select(Application), status_filter, ats, company, q, date_from, date_to
+        select(Application), status_filter, ats, company, q, date_from, date_to, parse_state
     )
     total = await session.scalar(select(func.count()).select_from(filtered.subquery()))
     sort_column = _SORT_COLUMNS[sort]
     sort_expression = asc(sort_column) if order == "asc" else desc(sort_column)
     rows = await session.scalars(
-        filtered.order_by(sort_expression, Application.id).offset((page - 1) * page_size).limit(page_size)
+        filtered.order_by(sort_expression, Application.id)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
     )
 
     return ApplicationListOut(
@@ -101,12 +111,21 @@ async def update_application(
     async with session.begin():
         application = await session.get(Application, application_id)
         if application is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Application not found")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Application not found"
+            )
 
         changes = patch.model_dump(exclude_unset=True)
         previous_status = application.status
         for field, value in changes.items():
             setattr(application, field, value)
+        if any(field in changes for field in ("company_name", "role")):
+            if application.company_name and application.role:
+                application.parse_state = "parsed"
+            elif application.company_name or application.role or application.external_id:
+                application.parse_state = "partial"
+            else:
+                application.parse_state = "needs_review"
 
         application.status_source = "manual"
         override = await session.scalar(

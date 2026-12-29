@@ -26,6 +26,7 @@ def _serialize(application: Application) -> dict[str, object]:
         "external_id": application.external_id,
         "url": application.url,
         "status": application.status,
+        "parse_state": application.parse_state,
         "status_source": application.status_source,
         "confidence": application.confidence,
         "first_seen_at": application.first_seen_at.isoformat(),
@@ -88,8 +89,21 @@ async def export_csv(
     rows = [_serialize(application) for application in applications]
     buffer = io.StringIO()
     fieldnames = [
-        "id", "dedup_key", "company_name", "role", "ats", "external_id", "url",
-        "status", "status_source", "confidence", "first_seen_at", "last_seen_at", "applied_at", "notes",
+        "id",
+        "dedup_key",
+        "company_name",
+        "role",
+        "ats",
+        "external_id",
+        "url",
+        "status",
+        "parse_state",
+        "status_source",
+        "confidence",
+        "first_seen_at",
+        "last_seen_at",
+        "applied_at",
+        "notes",
     ]
     writer = csv.DictWriter(buffer, fieldnames=fieldnames)
     writer.writeheader()

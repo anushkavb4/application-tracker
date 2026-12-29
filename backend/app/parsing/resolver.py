@@ -6,6 +6,7 @@ from app.parsing.normalize import normalize_company_key, normalize_url
 
 FUNNEL_ORDER = (
     "viewed",
+    "intent",
     "applied",
     "screening",
     "interview",
@@ -60,9 +61,12 @@ def status_for_confidence(confidence: int) -> str:
 
 def resolve(parsed: ParsedJob, trigger_type: str) -> Resolution:
     confidence = confidence_for_trigger(trigger_type, parsed)
+    status = status_for_confidence(confidence)
+    if status == "viewed" and trigger_type in {"intent_click", "ats_nav"}:
+        status = "intent"
     return Resolution(
         dedup_key=dedup_key(parsed),
-        status=status_for_confidence(confidence),
+        status=status,
         confidence=confidence,
     )
 

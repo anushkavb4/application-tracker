@@ -56,7 +56,9 @@ def test_confirmation_confidence_promotes_application() -> None:
 
 
 def test_status_does_not_move_backward() -> None:
-    assert is_forward("viewed", "applied") is True
+    assert resolve(ParsedJob(url="https://example.com/job/1"), "intent_click").status == "intent"
+    assert is_forward("viewed", "intent") is True
+    assert is_forward("intent", "applied") is True
     assert is_forward("interview", "applied") is False
     assert is_forward("interview", "rejected") is True
 
