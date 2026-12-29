@@ -1,0 +1,524 @@
+[
+    {
+        "url": "https://www.naukri.com/jobs-in-pune?ctcFilter=15to25&experience=1&functionAreaIdGid=5",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Jobs In Pune - 87 Job Vacancies In Pune December 2026 - Naukri.com",
+        "captured_at": "2026-12-29T12:45:10.961+00:00",
+        "nav_chain_id": "dd45d4c6-ad62-4161-be77-f948ea5e34a1",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.naukri.com/job-listings-gen-ai-engineer-fractal-analytics-ltd-pune-1-to-5-years-170926500635?showLB=1",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Gen AI Engineer - Pune - Fractal Analytics - 1 to 5 years of experience",
+        "captured_at": "2026-12-29T12:44:52.271+00:00",
+        "nav_chain_id": "24e7275e-88f7-451f-b52c-fba6e81d7b1e",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.naukri.com/job-listings-gen-ai-engineer-fractal-analytics-ltd-pune-1-to-5-years-170926500635?src=cluster&sid=17985481803803882_6&xp=3&px=1",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Gen AI Engineer - Pune - Fractal Analytics - 1 to 5 years of experience",
+        "captured_at": "2026-12-29T12:44:24.01+00:00",
+        "nav_chain_id": "03bfe1f7-0162-4545-a732-b4eb49e59192",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.naukri.com/jobs-in-pune?ctcFilter=15to25&experience=3",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Jobs In Pune - 1709 Job Vacancies In Pune December 2026 - Naukri.com",
+        "captured_at": "2026-12-29T12:43:48.448+00:00",
+        "nav_chain_id": "cec52eb2-5081-4ee2-8cbf-5ca367e2c49c",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.naukri.com/jobs-in-pune",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Jobs In Pune - 60287 Job Vacancies In Pune December 2026 - Naukri.com",
+        "captured_at": "2026-12-29T12:43:35.542+00:00",
+        "nav_chain_id": "be896a50-b05f-4df1-b8fc-361bdac00519",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.naukri.com/jobs-in-pune",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Jobs In Pune - 60287 Job Vacancies In Pune December 2026 - Naukri.com",
+        "captured_at": "2026-12-29T12:43:34.236+00:00",
+        "nav_chain_id": "a57f58e6-b661-4057-ad55-fab866a29ff0",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.naukri.com/job-listings-business-analyst-project-manager-tech-mahindra-hyderabad-pune-bengaluru-8-to-13-years-291226015436?src=seo_srp&sid=17985481803803882&xp=2&px=1",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Business Analyst/Project Manager - Hyderabad,Bengaluru,Pune - Tech Mahindra - 8 to 13 years of experience",
+        "captured_at": "2026-12-29T12:43:17.339+00:00",
+        "nav_chain_id": "9d6adff6-286a-45cb-b5c5-8206c60bb939",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://rooster.jobs/jobs/714",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Hex Wireless Pvt Ltd | Software Developer",
+        "captured_at": "2026-12-29T12:42:26.013+00:00",
+        "nav_chain_id": "b3ce8956-ec29-4601-89c6-7f1f4358f795",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/rc/clk?jk=b58c7d90467af0d6&bb=yasQaCsuy33zmWStEby9Mnft1ITXop2cHHIEeTyHfeQM9K3U-U44KSGN2WSsBXOvBMNPxRnc2LRO2m7QKhH4a4KuzKDsh-oHlxtWKd6_m-j1HVrH23i0FS7ldMnf67vm2Rs9G2h7W7U%3D&xkcb=SoDK67M2agyNr4zNyp0CbzkdCdPP&fccid=dee3da96e0c1c447&cmp=collective-aec&ti=Business+Development+Representative&vjs=3",
+        "payload": {
+            "job_title": "Business Development Representative",
+            "company_name": "Collective AEC"
+        },
+        "referrer": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=4799a9a9b54f9cef",
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:41:14.473+00:00",
+        "nav_chain_id": "eac6037f-9ee6-4748-8780-634786e18d2d",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=4799a9a9b54f9cef",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:41:05.455+00:00",
+        "nav_chain_id": "0f49a223-9756-432b-8b11-2600cd56565f",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/rc/clk?jk=4799a9a9b54f9cef&bb=yasQaCsuy33zmWStEby9MpX7VCST3-ydd7i9_ciXuIoRDgutMAnmG1Ee48ocew-D1nmQYrSvzyFjaRody2OqACHVyW9yvOlj2XJYMQbngpzL6S9IjKkdDymjX7HpgCM_CKnJA2jzE-c%3D&xkcb=SoAj67M2agyNr4zNyp0NbzkdCdPP&fccid=5f3c431e98aeb1c8&cmp=Sekel-Tech&ti=Customer+Success+Manager&vjs=3",
+        "payload": {
+            "job_title": "Customer Success Associate - Growth",
+            "company_name": "Sekel Tech"
+        },
+        "referrer": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=ffba26ca9fd39ed9",
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:41:02.506+00:00",
+        "nav_chain_id": "4a4c5863-ada0-4fd7-9d8c-f6285e80ae8f",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=ffba26ca9fd39ed9",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:53.839+00:00",
+        "nav_chain_id": "d462c03c-d08e-49d9-8c3d-ae5acd9d3df5",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/rc/clk?jk=ffba26ca9fd39ed9&bb=yasQaCsuy33zmWStEby9MnibADNx1aDIlQkRhlm6k1Zc7a7W_ua-Q6pVETSXJoazAZVpoUKlnrzbRrUTNKJuXjRmtexDAgVVdZriDByxbfVV_t3ZkjMAycp4MWbJUygb5KLz_RefgN0%3D&xkcb=SoC-67M2agyNr4zNyp0ObzkdCdPP&fccid=90db4770b342551d&cmp=Jupitize-Consulting&ti=Hiring+For+Voice%2Fchat%2Femail&vjs=3",
+        "payload": {
+            "job_title": "Hiring for Voice/Chat/Email",
+            "company_name": "Jupitize Consulting"
+        },
+        "referrer": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=622234ee7847e066",
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:50.102+00:00",
+        "nav_chain_id": "97087bb8-54d7-4f58-9b25-74343ee3bdbd",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=622234ee7847e066",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:41.197+00:00",
+        "nav_chain_id": "f6a18977-5d7a-4908-83cb-3b4ea62f5776",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7369530d8248640e",
+        "payload": {
+            "job_title": "Key Accounts Manager – IT Services",
+            "company_name": "Techknomatic Services Private Limited"
+        },
+        "referrer": null,
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:38.687+00:00",
+        "nav_chain_id": "52c41753-ebff-44f9-97b8-abe7fc6021ad",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7369530d8248640e",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:28.495+00:00",
+        "nav_chain_id": "d7f4408a-cdc5-44a3-b31c-c6d1b1c55833",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/rc/clk?jk=7369530d8248640e&bb=yasQaCsuy33zmWStEby9Mib7urv-jb1nQ5y-qLCM44YtIhWYmH0Rg1lX8BLMsVfopZ_5thZjYly6H-evcbqCEmuCbBQ-cWQctC2ZBBvOxLTd6uR9e8rsXjA258okpu4KjmHXWrV_Pws%3D&xkcb=SoCE67M2agyNr4zNyp0IbzkdCdPP&fccid=828c2cb644fefedd&cmp=Mithi-Software-Technologies-Pvt.-Ltd&ti=IT+Executive&vjs=3",
+        "payload": {
+            "job_title": "IT Sales & Marketing Executive",
+            "company_name": "Mithi Software Technologies"
+        },
+        "referrer": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=259a30ff5883d14c",
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:25.634+00:00",
+        "nav_chain_id": "55f8a0df-e8fe-4f0a-97a6-60487837beaa",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=259a30ff5883d14c",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:11.864+00:00",
+        "nav_chain_id": "7da3f839-6192-42d7-80ac-77c8fe60bb6b",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/rc/clk?jk=259a30ff5883d14c&bb=yasQaCsuy33zmWStEby9MvnWBVyxsC6UgOu7EKwzUU3oSfA9viWp6quieeNAo4QJ5E-vBJf6aWWchUhqDDW78Z1jQijOA_1y64kWJhI7VbAY55o5ySPcYxancRXBH32M4XAVTsUTMbA%3D&xkcb=SoAw67M2agyNr4zNyp0JbzkdCdPP&fccid=523f625c24ae6a56&cmp=G--Source-Technologies-LLC.&ti=Customer+Success+Manager&vjs=3",
+        "payload": {
+            "job_title": "Customer Success Executive",
+            "company_name": "G-Source Technologies LLC."
+        },
+        "referrer": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7f34a267c66ac81f",
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:09.114+00:00",
+        "nav_chain_id": "0416a3b0-6eeb-4f16-b3b2-8b4c8c534b8e",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7f34a267c66ac81f",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:40:07.545+00:00",
+        "nav_chain_id": "34a8a030-7b43-4123-96f1-f80d8c7ccf22",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7f34a267c66ac81f",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "16,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-29T12:39:54.985+00:00",
+        "nav_chain_id": "fba1a88d-6ae7-45f4-ae56-451bdb1f1efb",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.google.com/search?q=jobs&rlz=1C1GCEA_enIN1138IN1138&oq=jobs&gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7Mg0IARAAGJIDGIAEGIoFMg0IAhAAGJIDGIAEGIoFMgoIAxAAGLEDGIAEMgoIBBAAGLEDGIAEMg0IBRAAGIMBGLEDGIAEMgYIBhBFGEEyBggHEEUYQdIBCDEzMjNqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8&jbr=sep:0",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "jobs - Google Search",
+        "captured_at": "2026-12-29T12:39:42.032+00:00",
+        "nav_chain_id": "3d2ad2aa-f833-419f-9e50-bc208bcf5858",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.linkedin.com/feed/foryou/",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Feed | LinkedIn",
+        "captured_at": "2026-12-29T10:16:58.703+00:00",
+        "nav_chain_id": "d7627765-6d0e-4373-84b0-c277a6a8f91c",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.linkedin.com/feed/foryou/",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Feed | LinkedIn",
+        "captured_at": "2026-12-29T10:16:24.226+00:00",
+        "nav_chain_id": "c146189f-3dd8-4f24-973a-848d2e81360f",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.youtube.com/watch?v=LiZLoz_RRGc",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Will Pragg, Arjun Win Gold? | Day 3 | FIDE World Rapid & Blitz - YouTube",
+        "captured_at": "2026-12-28T16:32:36.579+00:00",
+        "nav_chain_id": "4eb21f41-b2a6-4930-8086-9979ee55dbf0",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://player.vidgold.net/embed/tv/224377/1/1?showNextEpisode=true&primarycolor=c99a2e&secondarycolor=0a0708&icon=outline&iconsize=1.25",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Movie & TV embed player — embed any title by TMDB id | VidGold",
+        "captured_at": "2026-12-28T16:27:41.145+00:00",
+        "nav_chain_id": "d653edd4-2a7b-4bb4-aed3-4f8b8bf5e84d",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.google.com/search?q=wagyu+meat+types+and+what+itis&rlz=1C1GCEA_enIN1138IN1138&oq=wagyu+meat+types+and+what+itis&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIJCAEQIRgKGKABMgkIAhAhGAoYoAEyBwgDECEYjwIyBwgEECEYjwLSAQkxMDY2NGowajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "wagyu meat types and what itis - Google Search",
+        "captured_at": "2026-12-28T09:59:15.934+00:00",
+        "nav_chain_id": "8e63d9b7-7590-4725-a07a-67b004e664bc",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.google.com/search?q=wagyu+meat+types+and+what+itis&rlz=1C1GCEA_enIN1138IN1138&oq=wagyu+meat+types+and+what+itis&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIJCAEQIRgKGKABMgkIAhAhGAoYoAEyBwgDECEYjwIyBwgEECEYjwLSAQkxMDY2NGowajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "wagyu meat types and what itis - Google Search",
+        "captured_at": "2026-12-28T09:59:07.895+00:00",
+        "nav_chain_id": "21e2ac27-d772-4a78-94f3-c1bd42ba0127",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.google.com/search?q=wagyu+meat+types+and+what+itis&rlz=1C1GCEA_enIN1138IN1138&oq=wagyu+meat+types+and+what+itis&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIJCAEQIRgKGKABMgkIAhAhGAoYoAEyBwgDECEYjwIyBwgEECEYjwLSAQkxMDY2NGowajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "wagyu meat types and what itis - Google Search",
+        "captured_at": "2026-12-28T09:59:05.871+00:00",
+        "nav_chain_id": "44ef2e31-9aa1-4c49-962c-097a8fcd35a4",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.google.com/search?q=wagyu+meat+types+and+what+itis&rlz=1C1GCEA_enIN1138IN1138&oq=wagyu+meat+types+and+what+itis&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIJCAEQIRgKGKABMgkIAhAhGAoYoAEyBwgDECEYjwIyBwgEECEYjwLSAQkxMDY2NGowajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "wagyu meat types and what itis - Google Search",
+        "captured_at": "2026-12-28T09:59:04.137+00:00",
+        "nav_chain_id": "d729fd12-f398-4b67-b50a-7ab02be69b54",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.workindia.in/jobs/assembly_fitter-talawade-pune-12305522/",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "SAP BLOWTEK MACHINERY company has vacancy of Assembly Fitter in Talawade, pune",
+        "captured_at": "2026-12-25T16:15:36.704+00:00",
+        "nav_chain_id": "56d03173-cad4-4945-8a3d-4de7412f7848",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://www.workindia.in/jobs/assembly_fitter-talawade-pune-12305522/",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "SAP BLOWTEK MACHINERY company has vacancy of Assembly Fitter in Talawade, pune",
+        "captured_at": "2026-12-25T16:15:29.074+00:00",
+        "nav_chain_id": "815c7932-82d8-43ce-8911-b50e050a4e77",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://apna.co/job/pune/delivery-associate-101493319?user_auth=phone_number",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Delivery Associate in Swiggy, Deccan Gymkhana, Pune | apna.co",
+        "captured_at": "2026-12-25T16:15:16.325+00:00",
+        "nav_chain_id": "c8adff52-c31a-4107-9a8b-c8f68c8f2c37",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://apna.co/job/pune/delivery-associate-101493319",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Delivery Associate in Swiggy, Deccan Gymkhana, Pune | apna.co",
+        "captured_at": "2026-12-25T16:15:14.412+00:00",
+        "nav_chain_id": "15f35c65-1430-42c3-89b9-1921b05d89c8",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://apna.co/job/pune/linux-administrator-278944879",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Linux Administrator in The HR Element, Council Hall (Police Commissioner Office), Pune | apna.co",
+        "captured_at": "2026-12-25T16:15:07.8+00:00",
+        "nav_chain_id": "d8fc1b6b-057e-4236-b65c-71901a1a6a6e",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://apna.co/job/pune/linux-administrator-278944879?user_auth=phone_number",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Linux Administrator in The HR Element, Council Hall (Police Commissioner Office), Pune | apna.co",
+        "captured_at": "2026-12-25T16:15:03.872+00:00",
+        "nav_chain_id": "fa3cadc7-5779-417d-a35b-6ccd82f4f74b",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://apna.co/job/pune/linux-administrator-278944879",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "Linux Administrator in The HR Element, Council Hall (Police Commissioner Office), Pune | apna.co",
+        "captured_at": "2026-12-25T16:15:02.34+00:00",
+        "nav_chain_id": "dde85862-0596-4280-84b4-c84d0e0e7f9c",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=10e485bc73f2aa3c",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:59:24.176+00:00",
+        "nav_chain_id": "b4259f98-f390-4b37-b28e-c4e42258bc0f",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=10e485bc73f2aa3c",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:59:19.719+00:00",
+        "nav_chain_id": "a2e8936b-50ec-47a7-8e9c-bea015369d7c",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7a6e35974a97d2a5",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:59:18.224+00:00",
+        "nav_chain_id": "c6cc36d9-bfb1-4bf4-a0a5-9cb2e6705e73",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7a6e35974a97d2a5",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:59:17.308+00:00",
+        "nav_chain_id": "8cb114d4-16f4-4c8e-8c04-9a9abbdeba96",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7a6e35974a97d2a5",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:59:09.712+00:00",
+        "nav_chain_id": "7c21e91b-498d-4eb2-92ae-981e2bcac54b",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=259a30ff5883d14c",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:59:06.991+00:00",
+        "nav_chain_id": "5294af94-bb13-4d6e-9297-dc5a877e4a33",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=259a30ff5883d14c",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:59:03.595+00:00",
+        "nav_chain_id": "7dee431f-304e-45e5-9608-fd9f8ebcd02e",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=d88c2338bdc6d1fe",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:59:00.543+00:00",
+        "nav_chain_id": "f3fa0c9b-214f-47e1-8140-d7dc15aa83fc",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=d88c2338bdc6d1fe",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:58:57.175+00:00",
+        "nav_chain_id": "91e2b8f2-8eeb-403c-9ab6-570b7846009d",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=74de79d7e51ac3d6",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:58:55.668+00:00",
+        "nav_chain_id": "3f6fe350-f840-45d7-8fa0-7ede8ca55cff",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=74de79d7e51ac3d6",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:58:52.432+00:00",
+        "nav_chain_id": "fa94ef9c-db99-42ab-91fa-2fe827435cea",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=bc804995501a53de",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:58:49.095+00:00",
+        "nav_chain_id": "af3ab156-46cd-40f1-be5e-83a9c9f8e27a",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=bc804995501a53de",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:58:40.961+00:00",
+        "nav_chain_id": "786b924c-8a1f-45a8-a6de-87000f3758a6",
+        "trigger_type": "intent_click"
+    },
+    {
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=d9b89f7fc353fc49",
+        "payload": {
+        },
+        "referrer": null,
+        "page_title": "13,000 Job Vacancies in Pune, Maharashtra | Indeed",
+        "captured_at": "2026-12-25T15:58:37.775+00:00",
+        "nav_chain_id": "50a12e63-75e2-4279-b5cd-c53fbf1eb871",
+        "trigger_type": "intent_click"
+    }
+]

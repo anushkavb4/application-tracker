@@ -45,4 +45,8 @@ The admin correction loop and authenticated extension connection test are now im
 
 ## Repository status
 
-Slice 7 is implemented. The backend now supports parser-pattern CRUD, dry-run pattern tests, unmatched-event review, manual application corrections, and rebuilding derived applications from raw events while replaying manual overrides.
+Slice 7 is implemented. The backend supports parser-pattern CRUD, dry-run pattern tests, unmatched-event review, manual application corrections, and rebuilding derived applications from raw events while replaying manual overrides.
+
+The extension records only clicks on interactive Apply-style controls, captures available job-card title/company/link details, and carries that context through supported external-ATS navigation. LinkedIn Easy Apply's final “Submit application” action is recorded as a submission. Raw events that cannot be associated with a job remain available for review but do not create blank application rows.
+
+The extension popup shows sent and dropped counts for the current local calendar day; those counters roll over at local midnight. Captured raw events remain timestamped in PostgreSQL, so daily history can be queried from `raw_events` without relying on the popup counter.

@@ -1,7 +1,9 @@
 import logging
 import re
-from dataclasses import dataclass, field
+from collections.abc import Mapping
+from dataclasses import dataclass, field, replace
 from typing import Protocol
+from urllib.parse import parse_qs, urlsplit
 
 from app.parsing.normalize import clean_title_fragment, deslugify
 
@@ -54,7 +56,25 @@ def _first_group(match: re.Match[str], name: str) -> str | None:
     return clean_title_fragment(value)
 
 
-def parse_job(url: str, page_title: str | None, patterns: list[PatternRow]) -> ParsedJob:
+def _clean_hint(value: str | None, max_length: int) -> str | None:
+    if not value:
+        return None
+    cleaned = re.sub(r"\s+", " ", value).strip()
+    return cleaned[:max_length] or None
+
+
+def parse_job(
+    url: str,
+    page_title: str | None,
+    patterns: list[PatternRow],
+    *,
+    role_hint: str | None = None,
+    company_hint: str | None = None,
+    external_id_hint: str | None = None,
+) -> ParsedJob:
+    captured_role = _clean_hint(role_hint, 512)
+    captured_company = _clean_hint(company_hint, 255)
+    captured_external_id = _clean_hint(external_id_hint, 255)
     ordered_patterns = sorted(
         (pattern for pattern in patterns if pattern.enabled),
         key=lambda pattern: pattern.priority,
@@ -95,6 +115,15 @@ def parse_job(url: str, page_title: str | None, patterns: list[PatternRow]) -> P
 
         if role is None:
             role = deslugify(_first_group(url_match, "role"))
+        if captured_company:
+            company = captured_company
+            sources["company"] = "capture"
+        if captured_role:
+            role = captured_role
+            sources["role"] = "capture"
+        if captured_external_id:
+            external_id = captured_external_id
+            sources["external_id"] = "capture"
 
         return ParsedJob(
             url=url,
@@ -106,4 +135,74 @@ def parse_job(url: str, page_title: str | None, patterns: list[PatternRow]) -> P
             sources=sources,
         )
 
-    return ParsedJob(url=url)
+    return ParsedJob(
+        url=url,
+        kind="job_posting"
+        if captured_company or captured_role or captured_external_id
+        else "unmatched",
+        company=captured_company,
+        role=captured_role,
+        external_id=captured_external_id,
+        sources={
+            key: "capture"
+            for key, value in (
+                ("company", captured_company),
+                ("role", captured_role),
+                ("external_id", captured_external_id),
+            )
+            if value
+        },
+    )
+
+
+def _infer_site_hints(
+    url: str, page_title: str | None
+) -> tuple[str | None, str | None, str | None, str | None, str | None]:
+    parts = urlsplit(url)
+    host = (parts.hostname or "").casefold()
+    title = (page_title or "").strip()
+
+    if host.endswith("naukri.com"):
+        segments = [segment.strip() for segment in re.split(r"\s+-\s+", title) if segment.strip()]
+        if len(segments) >= 4 and re.search(
+            r"\d+\s+to\s+\d+\s+years?", segments[-1], re.IGNORECASE
+        ):
+            return segments[0], segments[-2], None, "naukri", "job_board"
+
+    if host.endswith("rooster.jobs"):
+        segments = [segment.strip() for segment in title.split("|") if segment.strip()]
+        if len(segments) >= 2:
+            external_id = parts.path.rstrip("/").rsplit("/", 1)[-1] or None
+            return segments[-1], segments[0], external_id, "rooster", "job_board"
+
+    if host.endswith("indeed.com"):
+        job_id = parse_qs(parts.query).get("vjk", [None])[0]
+        if job_id:
+            return None, None, job_id, "indeed", "aggregator"
+
+    return None, None, None, None, None
+
+
+def parse_captured_job(
+    url: str,
+    page_title: str | None,
+    payload: Mapping[str, object],
+    patterns: list[PatternRow],
+) -> ParsedJob:
+    inferred_role, inferred_company, inferred_id, inferred_ats, inferred_kind = _infer_site_hints(
+        url, page_title
+    )
+    role = payload.get("job_title")
+    company = payload.get("company_name")
+    external_id = payload.get("external_id")
+    parsed = parse_job(
+        url,
+        page_title,
+        patterns,
+        role_hint=role if isinstance(role, str) else inferred_role,
+        company_hint=company if isinstance(company, str) else inferred_company,
+        external_id_hint=external_id if isinstance(external_id, str) else inferred_id,
+    )
+    if inferred_ats and parsed.ats is None:
+        parsed = replace(parsed, ats=inferred_ats, kind=inferred_kind or parsed.kind)
+    return parsed

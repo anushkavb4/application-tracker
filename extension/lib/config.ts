@@ -4,6 +4,7 @@ export const CONFIG_KEY = "tracker_config";
 export const QUEUE_KEY = "tracker_queue";
 export const CHAIN_PREFIX = "tracker_chain_";
 export const FLUSH_ALARM = "tracker_flush";
+export const TRACKING_ENABLED_KEY = "tracker_tracking_enabled";
 export const DEFAULT_API_BASE_URL = "http://localhost:8000";
 export const CHAIN_TTL_MS = 30 * 60 * 1000;
 

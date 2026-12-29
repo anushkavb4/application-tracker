@@ -16,6 +16,9 @@ export interface QueueState {
   events: CapturedEvent[];
   totalSent: number;
   totalDropped: number;
+  sentToday: number;
+  droppedToday: number;
+  counterDate?: string;
   lastError?: string;
   lastSentAt?: string;
 }

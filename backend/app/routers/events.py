@@ -1,5 +1,3 @@
-from datetime import datetime
-
 from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -7,8 +5,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import get_db
 from app.deps import require_api_key
 from app.models import Application, ApplicationEvent, RawEvent, UrlPattern
-from app.parsing.engine import parse_job
-from app.parsing.resolver import is_forward, resolve
+from app.parsing.engine import parse_captured_job
+from app.parsing.resolver import has_application_identity, is_forward, resolve
 from app.schemas import EventBatchIn, EventBatchOut
 
 router = APIRouter(prefix="/api/events", tags=["events"], dependencies=[Depends(require_api_key)])
@@ -58,8 +56,11 @@ async def ingest_events(
             )
             session.add(raw_event)
             await session.flush()
+            accepted += 1
 
-            parsed = parse_job(str(event.url), event.page_title, patterns)
+            parsed = parse_captured_job(str(event.url), event.page_title, event.payload, patterns)
+            if not has_application_identity(parsed):
+                continue
             resolution = resolve(parsed, event.trigger_type)
             application = await session.scalar(
                 select(Application).where(Application.dedup_key == resolution.dedup_key)
@@ -111,7 +112,6 @@ async def ingest_events(
                     occurred_at=event.captured_at,
                 )
             )
-            accepted += 1
 
     return EventBatchOut(
         accepted=accepted,

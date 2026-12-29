@@ -1,18 +1,178 @@
 [
-  {
-    "id": "cd49fe91-b614-4c06-aa3e-2c7da139dfbc",
-    "dedup_key": "https://linkedin.com/jobs/search-results?currentJobId=4454403156",
-    "company_name": null,
-    "role": null,
-    "ats": null,
-    "external_id": null,
-    "url": "https://www.linkedin.com/jobs/search-results/?currentJobId=4454403156&eBP=CwEAAAGhOBbPauy0kE976nUUYmWQz75g_v5ioaqhZ2b6ZcDiYKIVTwnvYs04zLxhDCvez2BsOZYUVJGgaAfV4QEvoQc11FwnMXmsTMp7xOcA0cplicS9h_P3BsQH6Ah6bbbq0IwwcDwBgPu3giZOeSawAcSAVHXjRy7vJBkoqvKdOc2C68vBUfct73kc86zaRl4Yd69m7VMi43S7k9J96TEmDgx6lp63DrtPDgvc459htFIlGYt6AZ8RrwNDRBOHzG8h9xtID_kCZF97EbNj0ePs73ZMnsQ-Kbw6w7__7qV0OBXyi5S-9wt8ao5oNHfD-r3OG35uoFwyfQwQmhTrTJqe1C3Ah7FolRgy7-nP9Uvz0D1TCbflyGDwuIryHLLZlNYQepYTxnhs11qbx4xwrnIBQC1x_QZnQCmOgc_kJ-Ss7tBn9YwPWzw3DcBXDXFyekF-IRu5bKmySnDj4KSHMictrRg7u7dmfMx5IThI7MgmJeKTBxkVekQ&refId=0aRtNELn7MHbMyA8MGSwEA%3D%3D&trackingId=ijHB3ClGLl7GduJk9HdWhA%3D%3D&keywords=Software%20Engineer%20or%20Machine%20Learning%20Engineer%20or%20Data%20Scientist%2C%20on-site%20or%20hybrid%20or%20remote&origin=PREFERENCES_LANDING&geoId=104990346%2C106164952%2C106728703%2C114806696",
-    "status": "viewed",
-    "status_source": "automatic",
-    "confidence": 10,
-    "first_seen_at": "2026-10-14T07:17:32+00:00",
-    "last_seen_at": "2026-10-14T07:17:32+00:00",
-    "applied_at": null,
-    "notes": null
-  }
+    {
+        "ats": "naukri",
+        "url": "https://www.naukri.com/job-listings-gen-ai-engineer-fractal-analytics-ltd-pune-1-to-5-years-170926500635?src=cluster&sid=17985481803803882_6&xp=3&px=1",
+        "role": "Gen AI Engineer",
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "170926500635",
+        "company_name": "Fractal Analytics",
+        "last_seen_at": "2026-12-29T12:44:52.271+00:00",
+        "first_seen_at": "2026-12-29T12:44:24.01+00:00"
+    },
+    {
+        "ats": "naukri",
+        "url": "https://www.naukri.com/job-listings-business-analyst-project-manager-tech-mahindra-hyderabad-pune-bengaluru-8-to-13-years-291226015436?src=seo_srp&sid=17985481803803882&xp=2&px=1",
+        "role": "Business Analyst/Project Manager",
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "291226015436",
+        "company_name": "Tech Mahindra",
+        "last_seen_at": "2026-12-29T12:43:17.339+00:00",
+        "first_seen_at": "2026-12-29T12:43:17.339+00:00"
+    },
+    {
+        "ats": "rooster",
+        "url": "https://rooster.jobs/jobs/714",
+        "role": "Software Developer",
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "714",
+        "company_name": "Hex Wireless Pvt Ltd",
+        "last_seen_at": "2026-12-29T12:42:26.013+00:00",
+        "first_seen_at": "2026-12-29T12:42:26.013+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/rc/clk?jk=b58c7d90467af0d6&bb=yasQaCsuy33zmWStEby9Mnft1ITXop2cHHIEeTyHfeQM9K3U-U44KSGN2WSsBXOvBMNPxRnc2LRO2m7QKhH4a4KuzKDsh-oHlxtWKd6_m-j1HVrH23i0FS7ldMnf67vm2Rs9G2h7W7U%3D&xkcb=SoDK67M2agyNr4zNyp0CbzkdCdPP&fccid=dee3da96e0c1c447&cmp=collective-aec&ti=Business+Development+Representative&vjs=3",
+        "role": "Business Development Representative",
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "b58c7d90467af0d6",
+        "company_name": "Collective AEC",
+        "last_seen_at": "2026-12-29T12:41:14.473+00:00",
+        "first_seen_at": "2026-12-29T12:41:14.473+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/rc/clk?jk=4799a9a9b54f9cef&bb=yasQaCsuy33zmWStEby9MpX7VCST3-ydd7i9_ciXuIoRDgutMAnmG1Ee48ocew-D1nmQYrSvzyFjaRody2OqACHVyW9yvOlj2XJYMQbngpzL6S9IjKkdDymjX7HpgCM_CKnJA2jzE-c%3D&xkcb=SoAj67M2agyNr4zNyp0NbzkdCdPP&fccid=5f3c431e98aeb1c8&cmp=Sekel-Tech&ti=Customer+Success+Manager&vjs=3",
+        "role": "Customer Success Associate - Growth",
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "4799a9a9b54f9cef",
+        "company_name": "Sekel Tech",
+        "last_seen_at": "2026-12-29T12:41:05.455+00:00",
+        "first_seen_at": "2026-12-29T12:41:02.506+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/rc/clk?jk=ffba26ca9fd39ed9&bb=yasQaCsuy33zmWStEby9MnibADNx1aDIlQkRhlm6k1Zc7a7W_ua-Q6pVETSXJoazAZVpoUKlnrzbRrUTNKJuXjRmtexDAgVVdZriDByxbfVV_t3ZkjMAycp4MWbJUygb5KLz_RefgN0%3D&xkcb=SoC-67M2agyNr4zNyp0ObzkdCdPP&fccid=90db4770b342551d&cmp=Jupitize-Consulting&ti=Hiring+For+Voice%2Fchat%2Femail&vjs=3",
+        "role": "Hiring for Voice/Chat/Email",
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "ffba26ca9fd39ed9",
+        "company_name": "Jupitize Consulting",
+        "last_seen_at": "2026-12-29T12:40:53.839+00:00",
+        "first_seen_at": "2026-12-29T12:40:50.102+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=622234ee7847e066",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "622234ee7847e066",
+        "company_name": null,
+        "last_seen_at": "2026-12-29T12:40:41.197+00:00",
+        "first_seen_at": "2026-12-29T12:40:41.197+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/rc/clk?jk=7369530d8248640e&bb=yasQaCsuy33zmWStEby9Mib7urv-jb1nQ5y-qLCM44YtIhWYmH0Rg1lX8BLMsVfopZ_5thZjYly6H-evcbqCEmuCbBQ-cWQctC2ZBBvOxLTd6uR9e8rsXjA258okpu4KjmHXWrV_Pws%3D&xkcb=SoCE67M2agyNr4zNyp0IbzkdCdPP&fccid=828c2cb644fefedd&cmp=Mithi-Software-Technologies-Pvt.-Ltd&ti=IT+Executive&vjs=3",
+        "role": "IT Sales & Marketing Executive",
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "7369530d8248640e",
+        "company_name": "Mithi Software Technologies",
+        "last_seen_at": "2026-12-29T12:40:38.687+00:00",
+        "first_seen_at": "2026-12-29T12:40:25.634+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7f34a267c66ac81f",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "7f34a267c66ac81f",
+        "company_name": null,
+        "last_seen_at": "2026-12-29T12:40:07.545+00:00",
+        "first_seen_at": "2026-12-29T12:39:54.985+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=10e485bc73f2aa3c",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "10e485bc73f2aa3c",
+        "company_name": null,
+        "last_seen_at": "2026-12-25T15:59:24.176+00:00",
+        "first_seen_at": "2026-12-25T15:59:19.719+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=7a6e35974a97d2a5",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "7a6e35974a97d2a5",
+        "company_name": null,
+        "last_seen_at": "2026-12-25T15:59:18.224+00:00",
+        "first_seen_at": "2026-12-25T15:59:09.712+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=259a30ff5883d14c",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "259a30ff5883d14c",
+        "company_name": null,
+        "last_seen_at": "2026-12-29T12:40:11.864+00:00",
+        "first_seen_at": "2026-12-25T15:59:03.595+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=d88c2338bdc6d1fe",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "d88c2338bdc6d1fe",
+        "company_name": null,
+        "last_seen_at": "2026-12-25T15:59:00.543+00:00",
+        "first_seen_at": "2026-12-25T15:58:57.175+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=74de79d7e51ac3d6",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "74de79d7e51ac3d6",
+        "company_name": null,
+        "last_seen_at": "2026-12-25T15:58:55.668+00:00",
+        "first_seen_at": "2026-12-25T15:58:52.432+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=bc804995501a53de",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "bc804995501a53de",
+        "company_name": null,
+        "last_seen_at": "2026-12-25T15:58:49.095+00:00",
+        "first_seen_at": "2026-12-25T15:58:40.961+00:00"
+    },
+    {
+        "ats": "indeed",
+        "url": "https://in.indeed.com/l-pune,-maharashtra-jobs.html?vjk=d9b89f7fc353fc49",
+        "role": null,
+        "status": "viewed",
+        "confidence": 10,
+        "external_id": "d9b89f7fc353fc49",
+        "company_name": null,
+        "last_seen_at": "2026-12-25T15:58:37.775+00:00",
+        "first_seen_at": "2026-12-25T15:58:37.775+00:00"
+    }
 ]

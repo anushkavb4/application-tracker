@@ -26,6 +26,12 @@ def test_normalize_url_removes_tracking_parameters() -> None:
     )
 
 
+def test_normalize_url_keeps_indeed_listing_identifier() -> None:
+    assert normalize_url("https://in.indeed.com/jobs.html?vjk=abc123&from=search") == (
+        "https://in.indeed.com/jobs.html?vjk=abc123"
+    )
+
+
 def test_normalize_url_keeps_meaningful_identifier() -> None:
     assert normalize_url("https://jobs.example.com/apply?gh_jid=123&utm_medium=email") == (
         "https://jobs.example.com/apply?gh_jid=123"

@@ -1,7 +1,8 @@
+import re
 from dataclasses import dataclass
 
 from app.parsing.engine import ParsedJob
-from app.parsing.normalize import normalize_url
+from app.parsing.normalize import normalize_company_key, normalize_url
 
 FUNNEL_ORDER = (
     "viewed",
@@ -34,7 +35,17 @@ class Resolution:
 def dedup_key(parsed: ParsedJob) -> str:
     if parsed.ats and parsed.external_id:
         return f"{parsed.ats}:{parsed.external_id}"
+    company_key = normalize_company_key(parsed.company)
+    role_key = re.sub(r"[^a-z0-9]+", "", (parsed.role or "").casefold())
+    if company_key and role_key:
+        return f"job:{company_key}:{role_key}"
     return normalize_url(parsed.url)
+
+
+def has_application_identity(parsed: ParsedJob) -> bool:
+    return (
+        bool(parsed.company or parsed.role or parsed.external_id) or parsed.kind == "confirmation"
+    )
 
 
 def confidence_for_trigger(trigger_type: str, parsed: ParsedJob) -> int:

@@ -8,8 +8,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import get_db
 from app.deps import require_api_key
 from app.models import Application, ApplicationEvent, ManualOverride, RawEvent, UrlPattern
-from app.parsing.engine import PatternSpec, parse_job
-from app.parsing.resolver import resolve
+from app.parsing.engine import PatternSpec, parse_captured_job, parse_job
+from app.parsing.resolver import has_application_identity, resolve
 from app.schemas import (
     PatternIn,
     PatternOut,
@@ -24,7 +24,9 @@ router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(re
 @router.get("/patterns", response_model=list[PatternOut])
 async def list_patterns(session: AsyncSession = Depends(get_db)) -> list[UrlPattern]:
     return list(
-        await session.scalars(select(UrlPattern).order_by(UrlPattern.priority, UrlPattern.created_at))
+        await session.scalars(
+            select(UrlPattern).order_by(UrlPattern.priority, UrlPattern.created_at)
+        )
     )
 
 
@@ -93,7 +95,9 @@ async def unmatched(session: AsyncSession = Depends(get_db)) -> list[UnmatchedOu
     grouped: dict[tuple[str, str], list[datetime]] = defaultdict(list)
 
     for raw_event in raw_events:
-        parsed = parse_job(raw_event.url, raw_event.page_title, patterns)
+        parsed = parse_captured_job(
+            raw_event.url, raw_event.page_title, raw_event.payload, patterns
+        )
         if parsed.kind == "unmatched":
             grouped[(raw_event.url, raw_event.page_title)].append(raw_event.captured_at)
 
@@ -114,7 +118,9 @@ async def unmatched(session: AsyncSession = Depends(get_db)) -> list[UnmatchedOu
 async def reprocess(session: AsyncSession = Depends(get_db)) -> ReprocessOut:
     async with session.begin():
         raw_events = list(
-            await session.scalars(select(RawEvent).order_by(RawEvent.captured_at, RawEvent.received_at))
+            await session.scalars(
+                select(RawEvent).order_by(RawEvent.captured_at, RawEvent.received_at)
+            )
         )
         patterns = list(
             await session.scalars(
@@ -134,7 +140,11 @@ async def reprocess(session: AsyncSession = Depends(get_db)) -> ReprocessOut:
         applications_by_key: dict[str, Application] = {}
 
         for raw_event in raw_events:
-            parsed = parse_job(raw_event.url, raw_event.page_title, patterns)
+            parsed = parse_captured_job(
+                raw_event.url, raw_event.page_title, raw_event.payload, patterns
+            )
+            if not has_application_identity(parsed):
+                continue
             resolution = resolve(parsed, raw_event.trigger_type)
             application = applications_by_key.get(resolution.dedup_key)
             if application is None:

@@ -5,25 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Application Tracker</title>
     <style>
-      body { width: 300px; margin: 0; padding: 16px; font: 14px system-ui, sans-serif; color: #1f2937; }
-      h1 { font-size: 18px; margin: 0 0 12px; }
-      label { display: block; margin-top: 10px; font-weight: 600; }
-      input { box-sizing: border-box; width: 100%; margin-top: 4px; padding: 7px; }
-      button { margin-top: 12px; margin-right: 6px; padding: 7px 10px; cursor: pointer; }
-      #status { margin-top: 12px; white-space: pre-wrap; }
-      .muted { color: #6b7280; }
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #18251f; background: #f4f3ee; }
+      * { box-sizing: border-box; }
+      body { width: 356px; margin: 0; padding: 18px; }
+      .app { display: grid; gap: 14px; }
+      .topbar { display: flex; align-items: center; gap: 10px; }
+      .brandmark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #fffdf8; background: #244f3b; font-size: 18px; font-weight: 800; letter-spacing: -1px; }
+      .brand { min-width: 0; flex: 1; font-size: 15px; font-weight: 750; letter-spacing: -.3px; }
+      .brand small { display: block; margin-top: 2px; color: #748077; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+      .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #d5ddd5; border-radius: 999px; color: #36664b; background: #e9f1e9; font-size: 9px; font-weight: 800; letter-spacing: .65px; white-space: nowrap; }
+      .badge::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; }
+      .badge.paused { border-color: #e4d8bd; color: #886a32; background: #f6efdf; }
+      .summary { padding: 16px; border: 1px solid #e4e5dd; border-radius: 18px; background: #fffefa; box-shadow: 0 5px 20px rgb(30 45 35 / 5%); }
+      .eyebrow { display: flex; align-items: center; justify-content: space-between; color: #788179; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+      .eyebrow time { color: #52665a; font-size: 10px; font-variant-numeric: tabular-nums; letter-spacing: .2px; text-transform: none; }
+      .sent-row { display: flex; align-items: baseline; gap: 8px; margin-top: 7px; }
+      #sent-count { color: #1b4d35; font-size: 38px; font-weight: 760; letter-spacing: -2px; line-height: 1; }
+      .sent-label { color: #48564c; font-size: 13px; font-weight: 600; }
+      .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 16px; }
+      .metric { padding: 10px 11px; border-radius: 12px; background: #f3f4ee; }
+      .metric strong { display: block; font-size: 16px; font-weight: 750; }
+      .metric span { display: block; margin-top: 2px; color: #778078; font-size: 10px; }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .toggle { width: 100%; padding: 11px 14px; border: 0; border-radius: 12px; color: white; background: #28583e; font-size: 13px; font-weight: 700; transition: background .15s ease, transform .15s ease; }
+      .toggle:hover { background: #1d4932; }
+      .toggle:active, .secondary:active { transform: translateY(1px); }
+      .toggle.paused { color: #59471f; background: #eadfbe; }
+      .hint { margin: -7px 2px 0; color: #788179; font-size: 11px; line-height: 1.45; }
+      details { overflow: hidden; border: 1px solid #e1e3dc; border-radius: 13px; background: #fffefa; }
+      summary { padding: 12px 13px; color: #38473c; cursor: pointer; font-size: 12px; font-weight: 700; }
+      .settings-body { display: grid; gap: 9px; padding: 0 13px 13px; }
+      label { display: block; color: #58645b; font-size: 10px; font-weight: 700; }
+      input { width: 100%; margin-top: 5px; padding: 8px 9px; border: 1px solid #dce0d8; border-radius: 8px; outline: none; color: #1d2921; background: #fbfbf7; font-size: 12px; }
+      input:focus { border-color: #6b9878; box-shadow: 0 0 0 3px rgb(89 139 103 / 12%); }
+      .actions { display: flex; gap: 7px; }
+      .secondary { flex: 1; padding: 8px 9px; border: 1px solid #dce0d8; border-radius: 9px; color: #35543f; background: #f5f6f1; font-size: 11px; font-weight: 700; }
+      .secondary:hover { background: #eaf0e8; }
+      #status { min-height: 15px; margin: -3px 2px 0; color: #68746a; font-size: 10px; line-height: 1.4; }
+      #status.error { color: #a04438; }
+      .footer { padding-top: 2px; color: #8a918a; font-size: 9px; text-align: center; }
     </style>
   </head>
   <body>
-    <h1>Application Tracker</h1>
-    <label for="api-url">API URL</label>
-    <input id="api-url" value="http://localhost:8000" />
-    <label for="api-key">API key</label>
-    <input id="api-key" type="password" autocomplete="off" />
-    <button id="save">Save</button>
-    <button id="test">Test connection</button>
-    <button id="flush">Flush queue</button>
-    <div id="status" class="muted">Loading…</div>
+    <main class="app">
+      <header class="topbar">
+        <div class="brandmark" aria-hidden="true">A</div>
+        <div class="brand">Application Tracker<small>Your job search, in one place</small></div>
+        <div id="tracking-badge" class="badge">TRACKING</div>
+      </header>
+      <section class="summary" aria-label="Today's tracking summary">
+        <div class="eyebrow"><span>Today</span><time id="local-clock">--:--</time></div>
+        <div class="sent-row"><strong id="sent-count">0</strong><span class="sent-label">events sent</span></div>
+        <div class="metrics">
+          <div class="metric"><strong id="queue-count">0</strong><span>waiting to sync</span></div>
+          <div class="metric"><strong id="dropped-count">0</strong><span>dropped today</span></div>
+        </div>
+      </section>
+      <button id="tracking-toggle" class="toggle" type="button">Pause tracking</button>
+      <p class="hint">Only Apply actions are tracked. Pausing stops new captures; queued events can still sync.</p>
+      <details>
+        <summary>Connection settings</summary>
+        <div class="settings-body">
+          <label for="api-url">Backend API URL<input id="api-url" type="url" value="http://localhost:8000" /></label>
+          <label for="api-key">API key<input id="api-key" type="password" autocomplete="off" placeholder="Paste API key" /></label>
+          <button id="save" class="secondary" type="button">Save settings</button>
+          <div class="actions">
+            <button id="test" class="secondary" type="button">Test connection</button>
+            <button id="flush" class="secondary" type="button">Sync queue</button>
+          </div>
+        </div>
+      </details>
+      <div id="status" role="status" aria-live="polite"></div>
+      <footer class="footer">Your captured job events stay in your local database.</footer>
+    </main>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
